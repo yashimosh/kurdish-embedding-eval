@@ -1,0 +1,19 @@
+reference miss rate at 0.75 (mean of 6 non-Kurdish FLORES pairs): 0.1135  (max 0.2155)
+flores eng-ckb n=2009 acc1 0.743/0.719 acc5 0.852 | true p10 0.486 med 0.585 p90 0.684 | miss@.75 0.984 | wrong med 0.350 ge.75 0.00000 | bestwrong>=.75 0.000 | eq-thr 0.491 wrong>=thr 0.0115 bestwrong>=thr 0.858
+flores eng-kmr n=2009 acc1 0.982/0.991 acc5 0.998 | true p10 0.662 med 0.770 p90 0.860 | miss@.75 0.408 | wrong med 0.345 ge.75 0.00000 | bestwrong>=.75 0.004 | eq-thr 0.667 wrong>=thr 0.0000 bestwrong>=thr 0.065
+flores eng-pes n=2009 acc1 1.000/1.000 acc5 1.000 | true p10 0.775 med 0.851 p90 0.909 | miss@.75 0.053 | wrong med 0.334 ge.75 0.00000 | bestwrong>=.75 0.004 | eq-thr 0.777 wrong>=thr 0.0000 bestwrong>=thr 0.002
+flores eng-arb n=2009 acc1 1.000/1.000 acc5 1.000 | true p10 0.739 med 0.828 p90 0.900 | miss@.75 0.129 | wrong med 0.333 ge.75 0.00000 | bestwrong>=.75 0.002 | eq-thr 0.744 wrong>=thr 0.0000 bestwrong>=thr 0.004
+flores eng-tur n=2009 acc1 1.000/1.000 acc5 1.000 | true p10 0.786 med 0.867 p90 0.924 | miss@.75 0.040 | wrong med 0.338 ge.75 0.00001 | bestwrong>=.75 0.015 | eq-thr 0.791 wrong>=thr 0.0000 bestwrong>=thr 0.002
+flores ckb-kmr n=2009 acc1 0.761/0.787 acc5 0.884 | true p10 0.545 med 0.634 p90 0.725 | miss@.75 0.952 | wrong med 0.388 ge.75 0.00000 | bestwrong>=.75 0.000 | eq-thr 0.550 wrong>=thr 0.0054 bestwrong>=thr 0.740
+flores ckb-pes n=2009 acc1 0.757/0.775 acc5 0.880 | true p10 0.503 med 0.602 p90 0.704 | miss@.75 0.970 | wrong med 0.356 ge.75 0.00000 | bestwrong>=.75 0.000 | eq-thr 0.508 wrong>=thr 0.0064 bestwrong>=thr 0.838
+flores ckb-arb n=2009 acc1 0.723/0.748 acc5 0.854 | true p10 0.495 med 0.599 p90 0.697 | miss@.75 0.982 | wrong med 0.356 ge.75 0.00000 | bestwrong>=.75 0.000 | eq-thr 0.502 wrong>=thr 0.0097 bestwrong>=thr 0.863
+flores ckb-tur n=2009 acc1 0.694/0.721 acc5 0.836 | true p10 0.486 med 0.582 p90 0.679 | miss@.75 0.992 | wrong med 0.353 ge.75 0.00000 | bestwrong>=.75 0.000 | eq-thr 0.490 wrong>=thr 0.0126 bestwrong>=thr 0.883
+flores kmr-pes n=2009 acc1 0.990/0.986 acc5 0.997 | true p10 0.656 med 0.751 p90 0.841 | miss@.75 0.497 | wrong med 0.345 ge.75 0.00000 | bestwrong>=.75 0.001 | eq-thr 0.661 wrong>=thr 0.0000 bestwrong>=thr 0.053
+flores kmr-arb n=2009 acc1 0.981/0.979 acc5 0.997 | true p10 0.636 med 0.736 p90 0.822 | miss@.75 0.574 | wrong med 0.345 ge.75 0.00000 | bestwrong>=.75 0.001 | eq-thr 0.645 wrong>=thr 0.0000 bestwrong>=thr 0.076
+flores kmr-tur n=2009 acc1 0.988/0.983 acc5 0.997 | true p10 0.664 med 0.773 p90 0.863 | miss@.75 0.393 | wrong med 0.349 ge.75 0.00000 | bestwrong>=.75 0.004 | eq-thr 0.669 wrong>=thr 0.0000 bestwrong>=thr 0.058
+flores pes-arb n=2009 acc1 0.999/1.000 acc5 1.000 | true p10 0.741 med 0.834 p90 0.900 | miss@.75 0.118 | wrong med 0.331 ge.75 0.00000 | bestwrong>=.75 0.004 | eq-thr 0.748 wrong>=thr 0.0000 bestwrong>=thr 0.004
+flores pes-tur n=2009 acc1 0.999/0.999 acc5 1.000 | true p10 0.739 med 0.826 p90 0.892 | miss@.75 0.124 | wrong med 0.335 ge.75 0.00000 | bestwrong>=.75 0.005 | eq-thr 0.746 wrong>=thr 0.0000 bestwrong>=thr 0.007
+flores arb-tur n=2009 acc1 0.999/0.999 acc5 1.000 | true p10 0.711 med 0.803 p90 0.879 | miss@.75 0.216 | wrong med 0.333 ge.75 0.00000 | bestwrong>=.75 0.001 | eq-thr 0.716 wrong>=thr 0.0000 bestwrong>=thr 0.013
+news ckb-kmr n=12284 acc1 0.642/0.665 acc5 0.807 | true p10 0.534 med 0.647 p90 0.749 | miss@.75 0.901 | wrong med 0.370 ge.75 0.00000 | bestwrong>=.75 0.023 | eq-thr 0.541 wrong>=thr 0.0071 bestwrong>=thr 0.938
+news eng-kmr n=1796 acc1 0.805/0.833 acc5 0.930 | true p10 0.594 med 0.729 p90 0.837 | miss@.75 0.608 | wrong med 0.362 ge.75 0.00005 | bestwrong>=.75 0.065 | eq-thr 0.604 wrong>=thr 0.0022 bestwrong>=thr 0.673
+news eng-ckb n=643 acc1 0.607/0.596 acc5 0.808 | true p10 0.430 med 0.549 p90 0.642 | miss@.75 0.991 | wrong med 0.335 ge.75 0.00000 | bestwrong>=.75 0.000 | eq-thr 0.441 wrong>=thr 0.0527 bestwrong>=thr 0.941

@@ -97,8 +97,9 @@ def spelling(out_dir, idx):
     """Sorani typed three ways: as in FLORES (raw), folded to standard Unicode (std), Arabic-keyboard
     style (legacy). Reports ranking accuracy against the other languages for each spelling, and whether
     the model still sees the standard and the legacy spelling of one sentence as the same sentence."""
+    from .normalize import VARIANTS
     out = {"accuracy": {}, "same_sentence": {}}
-    for variant in (None, "std", "legacy"):
+    for variant in [None] + list(VARIANTS):
         name = variant or "raw"
         accs = []
         for b in VARIANT_PARTNERS:
@@ -107,11 +108,13 @@ def spelling(out_dir, idx):
         x = np.mean(accs, axis=0)
         lo, hi = metrics.boot_ci(x, idx)
         out["accuracy"][name] = {"acc1": float(x.mean()), "acc1_lo": lo, "acc1_hi": hi}
-    S = metrics.cosine_matrix(_emb(out_dir, "devtest", "ckb", "std"), _emb(out_dir, "devtest", "ckb", "legacy"))
-    q = metrics.per_query(S)
-    out["same_sentence"] = {"cosine_median": float(np.median(q["true"])),
-                            "cosine_p10": float(np.percentile(q["true"], 10)),
-                            "acc1": float((q["rank"] == 0).mean())}
+        if variant and variant != "std":
+            # the standard and the variant spelling of one sentence: does the model see one sentence?
+            q = metrics.per_query(metrics.cosine_matrix(_emb(out_dir, "devtest", "ckb", "std"),
+                                                        _emb(out_dir, "devtest", "ckb", variant)))
+            out["same_sentence"][name] = {"cosine_median": float(np.median(q["true"])),
+                                          "cosine_p10": float(np.percentile(q["true"], 10)),
+                                          "acc1": float((q["rank"] == 0).mean())}
     return out
 
 

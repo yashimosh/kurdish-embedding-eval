@@ -3,6 +3,7 @@
   "name": "minilm-multilingual",
   "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "params_m": 118,
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
   "token_stats": {
    "ckb": {
     "tokens_per_sentence": 69.4802371541502,
@@ -84,9 +85,8 @@
    "transformers": "5.16.1",
    "sentence_transformers": "6.0.1"
   },
-  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
   "dim": 384,
-  "embed_seconds": 31.9
+  "embed_seconds": 36.2
  },
  "groups": {
   "cosine": {
@@ -616,12 +616,54 @@
     "acc1": 0.507509881422925,
     "acc1_lo": 0.4855706521739131,
     "acc1_hi": 0.5288586956521739
+   },
+   "kaf": {
+    "acc1": 0.7230237154150199,
+    "acc1_lo": 0.7064204545454545,
+    "acc1_hi": 0.738641304347826
+   },
+   "yeh": {
+    "acc1": 0.6724308300395256,
+    "acc1_lo": 0.6544466403162056,
+    "acc1_hi": 0.689824604743083
+   },
+   "heh_zwnj": {
+    "acc1": 0.6406126482213438,
+    "acc1_lo": 0.6208399209486165,
+    "acc1_hi": 0.6586981225296442
+   },
+   "heh": {
+    "acc1": 0.6468379446640318,
+    "acc1_lo": 0.6255780632411068,
+    "acc1_hi": 0.6656175889328063
    }
   },
   "same_sentence": {
-   "cosine_median": 0.7910307049751282,
-   "cosine_p10": 0.5563057661056519,
-   "acc1": 0.8522727272727273
+   "legacy": {
+    "cosine_median": 0.7910307049751282,
+    "cosine_p10": 0.5563057661056519,
+    "acc1": 0.8522727272727273
+   },
+   "kaf": {
+    "cosine_median": 0.9779253005981445,
+    "cosine_p10": 0.9060934782028198,
+    "acc1": 0.9980237154150198
+   },
+   "yeh": {
+    "cosine_median": 0.9302328824996948,
+    "cosine_p10": 0.7781345248222351,
+    "acc1": 0.9812252964426877
+   },
+   "heh_zwnj": {
+    "cosine_median": 0.9022195935249329,
+    "cosine_p10": 0.7232945561408997,
+    "acc1": 0.9619565217391305
+   },
+   "heh": {
+    "cosine_median": 0.8991572856903076,
+    "cosine_p10": 0.7321287393569946,
+    "acc1": 0.9664031620553359
+   }
   }
  }
 }

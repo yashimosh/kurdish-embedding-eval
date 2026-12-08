@@ -48,7 +48,7 @@ def cmd_embed(args):
     os.makedirs(os.path.join(out, "emb"), exist_ok=True)
     t0 = time.time()
     be = backends.make(spec, device=args.device)
-    meta = {**spec, "token_stats": {}, "versions": versions(), "revision": revision(spec)}
+    meta = {**spec, "token_stats": {}, "versions": versions(), "revision": spec.get("revision") or revision(spec)}
     for split in data.SPLITS:
         for key in data.KEY.values():
             texts = data.load(args.data, key, split)

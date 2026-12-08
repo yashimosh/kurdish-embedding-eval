@@ -128,23 +128,43 @@ The line is set per language pair on dev (equal errors), then measured on devtes
 
 ## 5. Sorani spelling
 
-The same Sorani sentences typed three ways: as in FLORES, folded to standard Unicode Kurdish, and Arabic-keyboard style (Arabic yeh and kaf, heh + non-joiner for the vowel e). Accuracy@1 in %, cosine, Sorani against English, Persian, Arabic, Turkish and Kurmanji. Last column: median cosine between the standard and the Arabic-keyboard spelling of one and the same sentence (1.0 = the model sees no difference).
+The same Sorani sentences with one letter typed the non-standard way. Accuracy@1 in %, cosine, Sorani against English, Persian, Arabic, Turkish and Kurmanji. "All three" = Arabic kaf, Arabic yeh and heh + non-joiner together.
 
-| Model | As in FLORES | Standard | Arabic keyboard | Drop (points) | Same sentence, cosine |
+How common each variant is in real web text (FineWeb-2 ckb_Arab (train), 554,993 pages): Arabic kaf is 29% of all kaf letters and the majority form on 25% of pages. Arabic yeh is 1.1% of yeh letters. Heh is 40% of heh + ae letters (8% in FLORES, where heh only writes the consonant h) and outnumbers ae on 33% of pages. The corpus holds almost no non-joiners (167 in total), so it cannot show whether those pages were typed with heh + non-joiner or with bare heh.
+
+| Model | Standard | Arabic kaf | Arabic yeh | Heh for e | Heh + non-joiner for e | All three |
+|---|---:|---:|---:|---:|---:|---:|
+| [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 99.8 (99.6 to 99.9) | 99.8 | 99.6 | 99.4 | 99.6 | 99.4 |
+| [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 99.6 (99.4 to 99.8) | 99.6 | 99.4 | 99.0 | 98.8 | 98.1 |
+| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 95.1 (94.4 to 95.8) | 94.4 | 93.5 | 90.6 | 89.9 | 87.8 |
+| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 90.7 (89.8 to 91.5) | 89.4 | 85.9 | 83.2 | 83.0 | 77.1 |
+| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 87.0 (85.9 to 88.0) | 85.3 | 77.8 | 80.1 | 78.8 | 66.4 |
+| [minilm-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 75.4 (73.9 to 76.6) | 72.3 | 67.2 | 64.7 | 64.1 | 50.8 |
+| [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 79.7 (78.1 to 81.5) | 78.8 | 74.3 | 69.4 | 70.3 | 62.9 |
+| [mpnet-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) | 80.3 (78.7 to 82.0) | 77.1 | 73.9 | 69.0 | 66.2 | 56.6 |
+| [bge-m3](https://huggingface.co/BAAI/bge-m3) | 77.2 (75.2 to 79.1) | 74.6 | 73.2 | 69.4 | 66.0 | 61.6 |
+| [labse](https://huggingface.co/sentence-transformers/LaBSE) | 36.6 (34.0 to 39.0) | 34.7 | 33.2 | 39.9 | 39.9 | 37.4 |
+| [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 31.8 (29.5 to 34.0) | 28.8 | 27.9 | 26.4 | 25.2 | 22.8 |
+| [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 18.3 (16.5 to 19.9) | 16.8 | 16.3 | 17.0 | 15.5 | 14.6 |
+| [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 13.3 (11.9 to 14.9) | 12.1 | 12.0 | 12.9 | 11.7 | 10.7 |
+
+Points lost against the standard spelling:
+
+| Model | Arabic kaf | Arabic yeh | Heh for e | Heh + non-joiner for e | All three |
 |---|---:|---:|---:|---:|---:|
-| [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 99.8 (99.6 to 99.9) | 99.8 | 99.4 (99.1 to 99.6) | 0.4 | 0.830 |
-| [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 99.6 (99.4 to 99.8) | 99.6 | 98.1 (97.6 to 98.7) | 1.5 | 0.974 |
-| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 95.1 (94.4 to 95.7) | 95.1 | 87.8 (86.7 to 89.0) | 7.3 | 0.978 |
-| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 90.6 (89.7 to 91.4) | 90.7 | 77.1 (75.7 to 78.4) | 13.6 | 0.967 |
-| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 86.9 (85.8 to 87.9) | 87.0 | 66.4 (64.6 to 68.1) | 20.6 | 0.962 |
-| [minilm-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 75.3 (73.8 to 76.6) | 75.4 | 50.8 (48.6 to 52.9) | 24.6 | 0.791 |
-| [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 79.7 (78.0 to 81.4) | 79.7 | 62.9 (60.7 to 65.0) | 16.8 | 0.844 |
-| [mpnet-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) | 80.3 (78.7 to 82.0) | 80.3 | 56.6 (54.3 to 58.8) | 23.8 | 0.837 |
-| [bge-m3](https://huggingface.co/BAAI/bge-m3) | 77.2 (75.2 to 79.1) | 77.2 | 61.6 (59.1 to 64.1) | 15.6 | 0.818 |
-| [labse](https://huggingface.co/sentence-transformers/LaBSE) | 36.4 (33.8 to 38.9) | 36.6 | 37.4 (35.0 to 39.8) | -0.8 | 0.875 |
-| [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 31.8 (29.4 to 34.0) | 31.8 | 22.8 (20.7 to 24.7) | 9.0 | 0.747 |
-| [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 18.1 (16.4 to 19.8) | 18.3 | 14.6 (13.2 to 16.1) | 3.6 | 0.811 |
-| [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 13.3 (11.8 to 14.8) | 13.3 | 10.7 (9.3 to 12.0) | 2.7 | 0.851 |
+| [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 0.0 | 0.2 | 0.4 | 0.2 | 0.4 |
+| [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 0.0 | 0.2 | 0.7 | 0.8 | 1.5 |
+| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 0.8 | 1.6 | 4.5 | 5.2 | 7.3 |
+| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 1.3 | 4.8 | 7.5 | 7.6 | 13.6 |
+| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 1.7 | 9.2 | 6.9 | 8.2 | 20.6 |
+| [minilm-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 3.1 | 8.1 | 10.7 | 11.3 | 24.6 |
+| [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 0.9 | 5.5 | 10.3 | 9.5 | 16.8 |
+| [mpnet-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) | 3.2 | 6.4 | 11.4 | 14.2 | 23.8 |
+| [bge-m3](https://huggingface.co/BAAI/bge-m3) | 2.6 | 4.0 | 7.7 | 11.1 | 15.6 |
+| [labse](https://huggingface.co/sentence-transformers/LaBSE) | 1.9 | 3.3 | -3.3 | -3.3 | -0.8 |
+| [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 3.0 | 3.9 | 5.4 | 6.6 | 9.0 |
+| [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 1.4 | 2.0 | 1.2 | 2.8 | 3.6 |
+| [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 1.2 | 1.3 | 0.4 | 1.6 | 2.7 |
 
 ![Spelling](figures/spelling.svg)
 
@@ -167,3 +187,16 @@ Characters per token on devtest (higher = the tokenizer knows longer pieces of t
 | [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 4.30 | 3.68 | 3.23 | 4.26 | 3.09 | 1.83 | 2.16 |
 | [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 4.30 | 3.68 | 3.23 | 4.26 | 3.09 | 1.83 | 2.16 |
 | [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 4.30 | 3.68 | 3.23 | 4.26 | 3.09 | 1.83 | 2.16 |
+
+## 7. Same model, another setting
+
+The main tables use the setting the model card recommends for symmetric tasks. Some models score differently with another prefix. Accuracy@1 in %, cosine. Checked against MTEB's published numbers in [`docs/VALIDATION.md`](../docs/VALIDATION.md).
+
+| Model | Prefix | Reference | Sorani | Kurmanji |
+|---|---:|---:|---:|---:|
+| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 'query: ' | 99.9 (99.8 to 100.0) | 94.1 (93.3 to 94.9) | 95.4 (94.7 to 96.1) |
+| [me5-large-noprefix](https://huggingface.co/intfloat/multilingual-e5-large) | '' | 99.9 (99.9 to 100.0) | 97.7 (97.2 to 98.3) | 98.7 (98.3 to 99.1) |
+| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 'query: ' | 99.7 (99.6 to 99.8) | 89.6 (88.6 to 90.5) | 89.8 (88.7 to 90.7) |
+| [me5-base-noprefix](https://huggingface.co/intfloat/multilingual-e5-base) | '' | 99.6 (99.4 to 99.7) | 94.2 (93.3 to 95.1) | 95.1 (94.3 to 95.9) |
+| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 'query: ' | 98.8 (98.5 to 99.0) | 87.2 (86.0 to 88.3) | 80.1 (78.4 to 81.8) |
+| [me5-small-noprefix](https://huggingface.co/intfloat/multilingual-e5-small) | '' | 98.4 (98.0 to 98.8) | 88.1 (87.0 to 89.3) | 81.0 (79.1 to 82.6) |

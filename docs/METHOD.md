@@ -69,12 +69,25 @@ Both are then measured on devtest.
 
 ## Sorani spelling test
 
-Sorani on the web is typed in more than one way. FLORES Sorani is clean standard Unicode. To test robustness, the Sorani side is rewritten by two small tables in [`kemb/normalize.py`](../kemb/normalize.py):
+Sorani on the web is typed in more than one way. FLORES Sorani is clean standard Unicode. To test robustness, the Sorani side is rewritten by the small tables in [`kemb/normalize.py`](../kemb/normalize.py), one variant at a time:
 
-- **standard**: fold Arabic yeh, kaf, alef maksura, teh marbuta, heh doachashmee, and heh + zero-width non-joiner into the standard Kurdish letters; remove tatweel.
-- **Arabic keyboard**: the reverse for the three most frequent letters: Kurdish yeh → Arabic yeh, keheh → Arabic kaf, ae → heh + zero-width non-joiner.
+| Variant | Rewrite | In real web text |
+|---|---|---|
+| Arabic kaf | keheh (U+06A9) → Arabic kaf (U+0643) | 29% of kaf letters; the majority form on 25% of pages |
+| Arabic yeh | Kurdish yeh (U+06CC) → Arabic yeh (U+064A) | 1.1% of yeh letters; majority form on 1% of pages |
+| Heh for e | ae (U+06D5) → heh (U+0647) | heh is 40% of heh + ae letters (8% in FLORES); heh outnumbers ae on 33% of pages |
+| Heh + non-joiner for e | ae → heh + zero-width non-joiner | cannot be measured: see below |
+| All three | kaf, yeh, heh + non-joiner together | a worst case, not a typical page |
 
-A person reads all three versions as the same text. We report accuracy@1 for each, and the cosine between the standard and the Arabic-keyboard spelling of the same sentence.
+The "real web text" column is counted on the Sorani part of FineWeb-2 (554,993 pages) by [`tools/spelling_in_corpus.py`](../tools/spelling_in_corpus.py); the output is `results/spelling_in_corpus.json`. That corpus contains almost no zero-width non-joiners (167 in total), so its text processing most likely removed them. It therefore cannot tell heh + non-joiner from bare heh. The heh share also includes Arabic and Persian words quoted in Kurdish pages, so it is an upper estimate of heh used for the vowel.
+
+`to_standard` folds Arabic kaf, Arabic yeh, alef maksura, teh marbuta, heh doachashmee and heh + non-joiner back to standard letters and removes tatweel. It does not touch bare heh: the same letter writes the consonant h, and telling the two apart needs a dictionary.
+
+A person who reads Sorani can read all variants, though the difference is visible in some positions. We report accuracy@1 for each variant.
+
+## Checked against MTEB
+
+Accuracy@1 with cosine, per pair and direction, is the same quantity as the `accuracy` field of MTEB's `FloresBitextMining` task. [`tools/compare_mteb.py`](../tools/compare_mteb.py) compares the two for every model that has published MTEB results. See [`VALIDATION.md`](VALIDATION.md).
 
 ## Uncertainty
 
@@ -85,7 +98,8 @@ A person reads all three versions as the same text. We report accuracy@1 for eac
 - FLORES sentences are encyclopedic and carefully translated. Real news, social posts and short headlines will score differently, usually worse.
 - A pool of 1,012 candidates is small. Against tens of thousands of candidates, ranking is harder and false links are more frequent.
 - Translations are exact. "Two articles about the same event" is a looser match than "translation"; it is not measured here.
-- One Sorani spelling perturbation is tested. Text that also drops the non-joiner at word ends, or mixes spellings inside one text, is not.
+- Spelling variants are applied to every matching letter. Text that mixes spellings inside one page is not tested.
+- SONAR was trained in the project that created FLORES-200, which used FLORES dev data for model selection, and it is run here through a community port (`cointegrated/SONAR_200_text_encoder`) with no published MTEB score to check against. Treat its numbers as an upper estimate.
 - Kurmanji is tested in Latin script only, Sorani in Arabic script only (what FLORES has). Zazaki, Gorani and Southern Kurdish are not covered: FLORES-200 does not include them.
 - Prefix and instruction choices are ours where a model card leaves the symmetric case open. They are listed in `models.json`; a different choice may change a model's numbers.
 - Models are run at 32-bit precision through sentence-transformers. API-only models are not included yet.

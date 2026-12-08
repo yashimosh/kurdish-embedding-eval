@@ -44,6 +44,10 @@ def cmd_embed(args):
     import numpy as np
     from . import backends
     spec = spec_for(args)
+    probe = os.path.join(os.path.expanduser(args.data), "devtest", "ckb_Arab.devtest")
+    if not os.path.exists(probe):
+        sys.exit(f"FLORES-200 not found at {args.data}/ . Get it (25 MB) with:\n  mkdir -p data && curl -sL "
+                 "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz | tar xz -C data")
     out = os.path.join(args.out, spec["name"])
     os.makedirs(os.path.join(out, "emb"), exist_ok=True)
     t0 = time.time()
@@ -80,8 +84,12 @@ def cmd_score(args):
     from . import score
     spec = spec_for(args)
     out = os.path.join(args.out, spec["name"])
+    if not os.path.exists(os.path.join(out, "meta.json")):
+        sys.exit(f"No vectors for '{spec['name']}' in {out}/ . Run first:  kemb embed --model {spec['name']}")
     with open(os.path.join(out, "meta.json")) as f:
         meta = json.load(f)
+    meta = {**meta, **spec}              # settings come from models.json; measurements from the embed step
+    meta.pop("embed_seconds", None)      # timing differs on every run; it stays in out/ only
     rows, summary = score.score_model(out)
     score.write(args.results, spec["name"], rows, summary, meta)
     g = summary["groups"]["cosine"]

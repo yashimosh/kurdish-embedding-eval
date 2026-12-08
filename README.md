@@ -1,6 +1,5 @@
 # Kurdish embedding eval
 
-[![test](https://github.com/yashimosh/kurdish-embedding-eval/actions/workflows/test.yml/badge.svg)](https://github.com/yashimosh/kurdish-embedding-eval/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 How well do multilingual embedding models handle **Sorani** (Central Kurdish, Arabic script) and **Kurmanji** (Northern Kurdish, Latin script)?
@@ -11,7 +10,13 @@ A reproducible benchmark on FLORES-200: 13 open models, 11 languages, thresholds
 2. whether the problem is Kurdish or any less-resourced language,
 3. what a different spelling of the same Sorani sentence does to a model.
 
-Full tables: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Method: [`docs/METHOD.md`](docs/METHOD.md).
+**In short**
+
+- The right translation of a Sorani sentence ranks first between 12.9% and 99.9% of the time, depending on the model. For Kurmanji the range is 38.6% to 99.8%. For English, Persian, Arabic and Turkish, every model is at 95% or more.
+- Even models that rank Kurdish well give real Kurdish pairs lower scores, so a similarity threshold tuned on large languages drops them.
+- Of the models tested, **multilingual-e5-large-instruct** (MIT licence) and **SONAR** (non-commercial licence) handle both Kurdish varieties best.
+
+Full tables: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Method: [`docs/METHOD.md`](docs/METHOD.md). Check against MTEB: [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 ![Accuracy@1 by model for reference languages, Sorani and Kurmanji](results/figures/accuracy.svg)
 
@@ -39,9 +44,11 @@ Full tables: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Method: [`docs/
 
 Accuracy@1 in %, cosine, FLORES-200 devtest. Intervals are in the leaderboard. Each model runs with the setting its model card gives for symmetric tasks. The three e5 models score higher on Kurdish without their `query: ` prefix (e5-large: Sorani 97.7%, Kurmanji 98.7%); both settings are in table 7 of the leaderboard.
 
+Kurmanji has its own weak models: MiniLM ranks it first 38.6% of the time and Qwen3-Embedding 67.1%. Matching Sorani to Kurmanji directly is hardest of all for most models: from 14.6% (granite) to 99.6% (SONAR).
+
 **2. In several popular models this is a Sorani gap, not a small-language gap.** bge-m3 scores 99.3% on Uyghur and 99.5% on Pashto, and 76.3% on Sorani. LaBSE scores 99.8% on Uyghur and 35.5% on Sorani. The same holds for arctic-embed, nomic and granite. In e5 small, base and large, Sorani behaves like Uyghur (both between 86 and 94%).
 
-**3. Ranking first is not the same as scoring high.** multilingual-e5-large-instruct ranks the right Sorani translation first 99.7% of the time. But at the line where the reference languages have equal errors (0.9% missed), **28.8% of real Sorani pairs fall under the line**. For multilingual-e5-large it is 72.0%, for bge-m3 93.4%. A product that links texts above one threshold silently drops Kurdish. Of the 13 models, only SONAR holds one line for all (2.7% of Sorani pairs missed, against 2.3% for the reference languages).
+**3. Ranking first is not the same as scoring high.** multilingual-e5-large-instruct ranks the right Sorani translation first 99.7% of the time. But at the line where the reference languages have equal errors (0.9% missed), **28.8% of real Sorani pairs fall under the line**. For multilingual-e5-large it is 72.0%, for bge-m3 93.4%. The shift is visible without any threshold: for this model the median score of a real pair is 0.950 among the reference languages and 0.915 for Sorani, while the median best wrong neighbour is 0.845. With such a narrow band, a product that links texts above one shared threshold loses a large share of Sorani pairs, and nothing reports an error. Of the 13 models, only SONAR holds one line for all (2.7% of Sorani pairs missed, against 2.3% for the reference languages).
 
 **4. Margin scoring helps a lot and does not close the gap.** With the ratio margin instead of plain cosine, missed Sorani pairs at the shared line fall from 28.8% to 5.8% (e5-large-instruct), from 72.0% to 18.1% (e5-large), and from 93.4% to 54.6% (bge-m3).
 
@@ -63,6 +70,20 @@ SONAR and e5-large-instruct lose 1.5 points or less in every case; bge-m3 loses 
 ![Sorani accuracy with standard spelling, Arabic kaf, and heh for the vowel e](results/figures/spelling.svg)
 
 **7. The tokenizer alone does not explain it.** Ten of the 13 models share one vocabulary (XLM-R), which cuts Sorani into pieces of 1.83 characters on average, against 3.68 for Persian. With that same vocabulary, Sorani accuracy runs from 12.9% to 99.7%. So short pieces do not stop a model from handling Sorani. This benchmark does not show what does make the difference; training data is the likely candidate, and it is not tested here.
+
+### Which model should I use for Kurdish?
+
+From this benchmark only, on clean translated sentences. Test on your own text before you decide.
+
+| Model | Sorani | Kurmanji | Size | Licence | Note |
+|---|---:|---:|---:|---|---|
+| SONAR | 99.9 | 99.6 | 766 M | CC BY-NC 4.0 | the only model here that holds one threshold for all languages; non-commercial licence; needs the language code |
+| multilingual-e5-large-instruct | 99.7 | 99.8 | 560 M | MIT | best choice with an open commercial licence; use margin scoring or a per-language threshold |
+| multilingual-e5-large, no prefix | 97.7 | 98.7 | 560 M | MIT | no instruction text needed |
+| bge-m3 | 76.3 | 98.9 | 568 M | MIT | fine for Kurmanji, weak for Sorani |
+| LaBSE | 35.5 | 99.5 | 471 M | Apache-2.0 | fine for Kurmanji, do not use for Sorani |
+
+Accuracy@1 in %. Licences are the tags on each model's Hugging Face page on 2026-12-08.
 
 ### If you build with Kurdish text
 
@@ -103,12 +124,42 @@ kemb run --model my-model --id org/name-on-hugging-face --prefix "query: "
 
 To add it for everyone, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+Notes:
+
+- `requirements-models.txt` holds the exact versions of the published run (Linux, Python 3.14, CUDA 13). On another system, install a torch build for it first, then `pip install -e ".[models]"`.
+- It runs on a CPU too, only slower. Rebuilding the leaderboard from the committed results (`kemb report`) needs numpy only.
+- Reproducibility: two models (me5-small, LaBSE) were re-run from a fresh clone on the same machine and gave the committed tables exactly. Other hardware may differ in the last digits.
+
+## Use the pieces in your own code
+
+Fold Sorani spelling variants before you embed or search:
+
+```python
+from kemb.normalize import to_standard
+
+text = to_standard(text)   # Arabic kaf and yeh, heh + non-joiner, tatweel -> standard Unicode Kurdish
+```
+
+Score your own pairs the same way as this benchmark (numpy only):
+
+```python
+import numpy as np
+from kemb import metrics
+
+# A[i] and B[i] are the vectors of a sentence and its translation
+S = metrics.cosine_matrix(A, B)
+q = metrics.per_query(metrics.margin_matrix(S))       # or per_query(S) for plain cosine
+accuracy = (q["rank"] == 0).mean()
+line, error = metrics.eer(q["true"], q["best_wrong"])  # where missed pairs = false links
+print(accuracy, line, metrics.miss_rate(q["true"], line))
+```
+
 ## What is in the repo
 
 | Path | What |
 |---|---|
 | `kemb/metrics.py` | the metrics, numpy only, with tests |
-| `kemb/normalize.py` | the two Sorani spelling tables |
+| `kemb/normalize.py` | the Sorani spelling tables |
 | `kemb/backends.py` | model loaders: sentence-transformers, SONAR, any ollama-style endpoint |
 | `kemb/score.py`, `kemb/report.py` | vectors to tables, tables to leaderboard |
 | `models.json` | the models, the exact settings and the pinned revision of each |
@@ -153,6 +204,18 @@ This benchmark came out of building a multilingual news product that groups stor
 
 Citation details are in `CITATION.cff` (GitHub shows a "Cite this repository" button). Please also cite FLORES-200 (NLLB Team et al., 2022, arXiv 2207.04672). The spelling counts use FineWeb-2 (HuggingFaceFW/fineweb-2, ODC-By).
 
-## Licence
+## Data and licences
 
-Code: MIT. Result tables are derived from FLORES-200 and shared under CC BY-SA 4.0. See `results/README.md`.
+| What | Licence |
+|---|---|
+| Code in this repo | MIT |
+| Result tables (derived from FLORES-200) | CC BY-SA 4.0 |
+| FLORES-200 (not included; downloaded by you) | CC BY-SA 4.0 |
+| FineWeb-2 Sorani (not included; only letter counts are published here) | ODC-By |
+| The models | each its own; see the Licence column in the leaderboard |
+
+No sentence text from any dataset is stored in this repo.
+
+## Questions and corrections
+
+Open an issue. Corrections from Kurdish readers to the spelling tables are especially welcome: each table line is one substitution.

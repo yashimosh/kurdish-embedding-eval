@@ -106,8 +106,11 @@ Accuracy@1 with cosine, per pair and direction, is the same quantity as the `acc
 
 ## Related work
 
-- **MTEB / MMTEB** (Muennighoff et al., 2023; Enevoldsen et al., 2025) include FLORES bitext mining with both Kurdish varieties and report ranking scores. This benchmark adds the threshold view, the controls, the remedies and the spelling test, on a small fixed language set.
-- **Margin scoring**: Artetxe and Schwenk, 2019, "Margin-based Parallel Corpus Mining with Neural Machine Translation".
-- **xSIM / xSIM++**: Chen et al., 2023, a proxy for bitext mining quality in low-resource languages.
+- **MTEB** (Muennighoff et al., 2023, arXiv 2210.07316) and **MMTEB** (Enevoldsen et al., 2025, arXiv 2502.13595) include FLORES bitext mining with both Kurdish varieties and report ranking scores. This benchmark reproduces those scores ([`VALIDATION.md`](VALIDATION.md)) and adds the threshold view, the controls, the remedies and the spelling test, on a small fixed language set.
+- **FLORES-200 / NLLB**: NLLB Team et al., 2022, "No Language Left Behind", arXiv 2207.04672.
+- **SONAR**: Duquenne, Schwenk and Sagot, 2023, arXiv 2308.11466.
+- **Margin scoring**: Artetxe and Schwenk, 2019, "Margin-based Parallel Corpus Mining with Neural Machine Translation", arXiv 1811.01136.
+- **xSIM / xSIM++**: Chen et al., 2023, arXiv 2306.12907, a proxy for bitext mining quality in low-resource languages.
 - **KurdSTS** (2025, arXiv 2510.02336): a Sorani semantic-similarity dataset; monolingual, complementary to this cross-lingual test.
 - **Kurdish news parallel corpus**: Ahmadi, Hassani and Jaff, 2020, arXiv 2010.01554. Used in v1 of this repo (`archive/v1`).
+- **FineWeb-2**: the multilingual web corpus `HuggingFaceFW/fineweb-2` (ODC-By), used here only to count spelling variants.

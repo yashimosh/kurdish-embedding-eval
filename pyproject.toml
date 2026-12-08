@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kemb"
+version = "2.0.0"
+description = "Kurdish embedding eval: how multilingual embedding models handle Sorani and Kurmanji"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+models = ["torch", "sentence-transformers", "sentencepiece", "protobuf", "einops"]
+report = ["matplotlib"]
+test = ["pytest"]
+
+[project.scripts]
+kemb = "kemb.cli:main"
+
+[tool.setuptools]
+packages = ["kemb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

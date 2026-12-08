@@ -1,0 +1,24 @@
+{
+ "note": "One entry per model. 'prefix' is put in front of every sentence on both sides (the task is symmetric: a sentence looks for its translation). Add a model by adding an entry and running: kemb run --model <key>",
+ "models": [
+  {"name": "bge-m3", "id": "BAAI/bge-m3", "params_m": 568, "note": "dense vector only"},
+  {"name": "me5-small", "id": "intfloat/multilingual-e5-small", "params_m": 118, "prefix": "query: "},
+  {"name": "me5-base", "id": "intfloat/multilingual-e5-base", "params_m": 278, "prefix": "query: "},
+  {"name": "me5-large", "id": "intfloat/multilingual-e5-large", "params_m": 560, "prefix": "query: "},
+  {"name": "me5-large-instruct", "id": "intfloat/multilingual-e5-large-instruct", "params_m": 560, "prefix": "Instruct: Retrieve parallel sentences.\nQuery: "},
+  {"name": "labse", "id": "sentence-transformers/LaBSE", "params_m": 471},
+  {"name": "mpnet-multilingual", "id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2", "params_m": 278},
+  {"name": "minilm-multilingual", "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "params_m": 118},
+  {"name": "arctic-embed-l-v2", "id": "Snowflake/snowflake-arctic-embed-l-v2.0", "params_m": 568},
+  {"name": "qwen3-0.6b", "id": "Qwen/Qwen3-Embedding-0.6B", "params_m": 596, "prefix": "Instruct: Retrieve parallel sentences.\nQuery:", "batch_size": 16},
+  {"name": "granite-278m", "id": "ibm-granite/granite-embedding-278m-multilingual", "params_m": 278},
+  {"name": "nomic-v2-moe", "id": "nomic-ai/nomic-embed-text-v2-moe", "params_m": 475, "trust_remote_code": true, "prefix": "search_document: "},
+  {"name": "sonar-200", "id": "cointegrated/SONAR_200_text_encoder", "params_m": 766, "backend": "sonar", "note": "community transformers port of the SONAR text encoder; mean pooling; language code passed to the tokenizer"}
+ ],
+ "not_run": [
+  {"name": "gte-multilingual-base", "id": "Alibaba-NLP/gte-multilingual-base", "params_m": 305, "trust_remote_code": true, "reason": "custom model code did not load with transformers 5.16.1 (model type 'gte' not recognised)"},
+  {"name": "arctic-embed-m-v2", "id": "Snowflake/snowflake-arctic-embed-m-v2.0", "params_m": 305, "trust_remote_code": true, "reason": "custom model code asks for the xformers package"},
+  {"name": "jina-v3", "id": "jinaai/jina-embeddings-v3", "params_m": 572, "trust_remote_code": true, "encode_kwargs": {"task": "text-matching"}, "reason": "custom model code did not load with transformers 5.16.1 (XLMRobertaLoRA has no attribute all_tied_weights_keys)"},
+  {"name": "embeddinggemma-300m", "id": "google/embeddinggemma-300m", "params_m": 308, "note": "gated model: needs a Hugging Face login that accepted its licence", "reason": "gated model; licence not accepted on the machine that ran the benchmark"}
+ ]
+}

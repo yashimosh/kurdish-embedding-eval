@@ -8,23 +8,23 @@ Reference languages: English, Persian, Arabic, Turkish. "Sorani" means Sorani pa
 
 ## 1. Does the right translation rank first?
 
-Accuracy@1 in %, cosine similarity. Sorted by the Sorani column.
+Accuracy@1 in %, cosine similarity. Sorted by the Sorani column. Size is in millions of parameters. Licence is the tag on the model's Hugging Face page on the day of the run.
 
-| Model | Size (M) | Reference | Sorani | Kurmanji | Sorani to Kurmanji |
-|---|---:|---:|---:|---:|---:|
-| [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 766 | 99.9 (99.8 to 100.0) | 99.9 (99.7 to 100.0) | 99.6 (99.4 to 99.8) | 99.6 (99.3 to 99.9) |
-| [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 560 | 100.0 (100.0 to 100.0) | 99.7 (99.5 to 99.9) | 99.8 (99.6 to 99.9) | 99.3 (98.8 to 99.7) |
-| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 560 | 99.9 (99.8 to 100.0) | 94.1 (93.3 to 94.9) | 95.4 (94.7 to 96.1) | 98.9 (98.3 to 99.3) |
-| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 278 | 99.7 (99.6 to 99.8) | 89.6 (88.6 to 90.5) | 89.8 (88.7 to 90.7) | 94.7 (93.5 to 95.9) |
-| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 118 | 98.8 (98.5 to 99.0) | 87.2 (86.0 to 88.3) | 80.1 (78.4 to 81.8) | 85.7 (83.8 to 87.6) |
-| [minilm-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 118 | 98.6 (98.2 to 98.9) | 87.0 (85.4 to 88.4) | 38.6 (36.1 to 41.0) | 28.3 (25.8 to 30.8) |
-| [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 596 | 99.5 (99.3 to 99.7) | 85.4 (83.7 to 87.1) | 67.1 (64.8 to 69.4) | 56.7 (53.9 to 59.5) |
-| [mpnet-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) | 278 | 99.2 (98.9 to 99.5) | 84.8 (83.0 to 86.5) | 75.7 (73.5 to 77.7) | 62.4 (59.6 to 65.3) |
-| [bge-m3](https://huggingface.co/BAAI/bge-m3) | 568 | 99.9 (99.8 to 100.0) | 76.3 (74.2 to 78.2) | 98.9 (98.4 to 99.3) | 80.9 (78.7 to 83.1) |
-| [labse](https://huggingface.co/sentence-transformers/LaBSE) | 471 | 100.0 (100.0 to 100.0) | 35.5 (32.9 to 38.0) | 99.5 (99.2 to 99.8) | 40.1 (37.4 to 42.9) |
-| [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 568 | 99.4 (99.2 to 99.6) | 30.7 (28.3 to 32.9) | 88.5 (86.9 to 90.1) | 36.4 (33.8 to 38.8) |
-| [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 475 | 98.4 (98.1 to 98.8) | 16.6 (14.9 to 18.2) | 74.8 (72.9 to 76.8) | 23.9 (21.6 to 26.2) |
-| [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 278 | 95.2 (94.5 to 95.8) | 12.9 (11.4 to 14.5) | 59.8 (57.5 to 62.2) | 14.6 (12.7 to 16.5) |
+| Model | Size (M) | Licence | Reference | Sorani | Kurmanji | Sorani to Kurmanji |
+|---|---:|---:|---:|---:|---:|---:|
+| [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 766 | CC BY-NC 4.0 | 99.9 (99.8 to 100.0) | 99.9 (99.7 to 100.0) | 99.6 (99.4 to 99.8) | 99.6 (99.3 to 99.9) |
+| [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 560 | MIT | 100.0 (100.0 to 100.0) | 99.7 (99.5 to 99.9) | 99.8 (99.6 to 99.9) | 99.3 (98.8 to 99.7) |
+| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 560 | MIT | 99.9 (99.8 to 100.0) | 94.1 (93.3 to 94.9) | 95.4 (94.7 to 96.1) | 98.9 (98.3 to 99.3) |
+| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 278 | MIT | 99.7 (99.6 to 99.8) | 89.6 (88.6 to 90.5) | 89.8 (88.7 to 90.7) | 94.7 (93.5 to 95.9) |
+| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 118 | MIT | 98.8 (98.5 to 99.0) | 87.2 (86.0 to 88.3) | 80.1 (78.4 to 81.8) | 85.7 (83.8 to 87.6) |
+| [minilm-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 118 | Apache-2.0 | 98.6 (98.2 to 98.9) | 87.0 (85.4 to 88.4) | 38.6 (36.1 to 41.0) | 28.3 (25.8 to 30.8) |
+| [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 596 | Apache-2.0 | 99.5 (99.3 to 99.7) | 85.4 (83.7 to 87.1) | 67.1 (64.8 to 69.4) | 56.7 (53.9 to 59.5) |
+| [mpnet-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) | 278 | Apache-2.0 | 99.2 (98.9 to 99.5) | 84.8 (83.0 to 86.5) | 75.7 (73.5 to 77.7) | 62.4 (59.6 to 65.3) |
+| [bge-m3](https://huggingface.co/BAAI/bge-m3) | 568 | MIT | 99.9 (99.8 to 100.0) | 76.3 (74.2 to 78.2) | 98.9 (98.4 to 99.3) | 80.9 (78.7 to 83.1) |
+| [labse](https://huggingface.co/sentence-transformers/LaBSE) | 471 | Apache-2.0 | 100.0 (100.0 to 100.0) | 35.5 (32.9 to 38.0) | 99.5 (99.2 to 99.8) | 40.1 (37.4 to 42.9) |
+| [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 568 | Apache-2.0 | 99.4 (99.2 to 99.6) | 30.7 (28.3 to 32.9) | 88.5 (86.9 to 90.1) | 36.4 (33.8 to 38.8) |
+| [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 475 | Apache-2.0 | 98.4 (98.1 to 98.8) | 16.6 (14.9 to 18.2) | 74.8 (72.9 to 76.8) | 23.9 (21.6 to 26.2) |
+| [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 278 | Apache-2.0 | 95.2 (94.5 to 95.8) | 12.9 (11.4 to 14.5) | 59.8 (57.5 to 62.2) | 14.6 (12.7 to 16.5) |
 
 With margin scoring (ratio margin, k = 4) instead of plain cosine:
 
@@ -70,7 +70,25 @@ Accuracy@1 in %, cosine, each control language paired with the four reference la
 
 A system links two texts when their score is at or above a line. Here the line is set once per model, where the reference languages have equal errors on dev. Each cell: **missed % / false %**. Missed = real translations under the line. False = sentences with a wrong sentence at or above the line.
 
-Plain cosine:
+First, without any line: the median score of real translation pairs. If a model scored all languages alike, the first four columns would be equal. Cosine.
+
+| Model | Reference | Sorani | Kurmanji | Sorani to Kurmanji | Best wrong neighbour, reference |
+|---|---:|---:|---:|---:|---:|
+| [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 0.792 | 0.725 | 0.646 | 0.638 | 0.277 |
+| [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 0.950 | 0.915 | 0.920 | 0.926 | 0.845 |
+| [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) | 0.905 | 0.854 | 0.865 | 0.943 | 0.826 |
+| [me5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 0.896 | 0.850 | 0.854 | 0.927 | 0.826 |
+| [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) | 0.900 | 0.864 | 0.865 | 0.927 | 0.846 |
+| [minilm-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 0.860 | 0.713 | 0.432 | 0.453 | 0.544 |
+| [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 0.821 | 0.683 | 0.631 | 0.627 | 0.561 |
+| [mpnet-multilingual](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) | 0.897 | 0.723 | 0.690 | 0.652 | 0.584 |
+| [bge-m3](https://huggingface.co/BAAI/bge-m3) | 0.832 | 0.591 | 0.754 | 0.632 | 0.583 |
+| [labse](https://huggingface.co/sentence-transformers/LaBSE) | 0.872 | 0.224 | 0.809 | 0.289 | 0.511 |
+| [arctic-embed-l-v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0) | 0.726 | 0.268 | 0.584 | 0.403 | 0.469 |
+| [nomic-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | 0.739 | 0.439 | 0.599 | 0.549 | 0.585 |
+| [granite-278m](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | 0.824 | 0.618 | 0.733 | 0.682 | 0.719 |
+
+Now with the line. Plain cosine:
 
 | Model | Line | Reference | Sorani | Kurmanji | Sorani to Kurmanji |
 |---|---:|---:|---:|---:|---:|
@@ -172,7 +190,7 @@ Points lost against the standard spelling:
 
 Characters per token on devtest (higher = the tokenizer knows longer pieces of the language).
 
-| Model | English | Persian | Arabic | Turkish | Kurmanji | Sorani | Sorani, Arabic keyboard |
+| Model | English | Persian | Arabic | Turkish | Kurmanji | Sorani | Sorani, all three spelling variants |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [sonar-200](https://huggingface.co/cointegrated/SONAR_200_text_encoder) | 4.31 | 3.58 | 2.73 | 3.89 | 2.96 | 3.22 | 2.77 |
 | [me5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) | 4.30 | 3.68 | 3.23 | 4.26 | 3.09 | 1.83 | 2.16 |

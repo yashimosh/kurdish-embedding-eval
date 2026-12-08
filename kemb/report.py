@@ -56,9 +56,10 @@ def build(results="results"):
           "Reference languages: English, Persian, Arabic, Turkish. \"Sorani\" means Sorani paired with each of "
           "the four reference languages, averaged; the same for Kurmanji and for the control languages.", "",
           "## 1. Does the right translation rank first?", "",
-          "Accuracy@1 in %, cosine similarity. Sorted by the Sorani column.", "",
-          table(["Model", "Size (M)", "Reference", "Sorani", "Kurmanji", "Sorani to Kurmanji"],
-                [[name(s), s["model"].get("params_m", ""), pct(cos(s)["reference"], "acc1"),
+          "Accuracy@1 in %, cosine similarity. Sorted by the Sorani column. Size is in millions of parameters. "
+          "Licence is the tag on the model's Hugging Face page on the day of the run.", "",
+          table(["Model", "Size (M)", "Licence", "Reference", "Sorani", "Kurmanji", "Sorani to Kurmanji"],
+                [[name(s), s["model"].get("params_m", ""), s["model"].get("license", ""), pct(cos(s)["reference"], "acc1"),
                   pct(cos(s)["sorani"], "acc1"), pct(cos(s)["kurmanji"], "acc1"),
                   pct(cos(s)["sorani_kurmanji"], "acc1")] for s in S]), "",
           "With margin scoring (ratio margin, k = 4) instead of plain cosine:", "",
@@ -75,7 +76,12 @@ def build(results="results"):
           "A system links two texts when their score is at or above a line. Here the line is set once per model, "
           "where the reference languages have equal errors on dev. Each cell: **missed % / false %**. "
           "Missed = real translations under the line. False = sentences with a wrong sentence at or above the line.", "",
-          "Plain cosine:", "",
+          "First, without any line: the median score of real translation pairs. If a model scored all languages "
+          "alike, the first four columns would be equal. Cosine.", "",
+          table(["Model", "Reference", "Sorani", "Kurmanji", "Sorani to Kurmanji", "Best wrong neighbour, reference"],
+                [[name(s)] + [f"{cos(s)[g]['true_median']:.3f}" for g in ("reference", "sorani", "kurmanji", "sorani_kurmanji")]
+                 + [f"{cos(s)['reference']['best_wrong_median']:.3f}"] for s in S]), "",
+          "Now with the line. Plain cosine:", "",
           table(["Model", "Line", "Reference", "Sorani", "Kurmanji", "Sorani to Kurmanji"],
                 [[name(s), f"{s['global_threshold']['cosine']:.3f}"]
                  + [two(cos(s)[g], "miss_global", "false_global")
@@ -108,7 +114,7 @@ def build(results="results"):
           "![Spelling](figures/spelling.svg)", "",
           "## 6. How the tokenizer cuts each language", "",
           "Characters per token on devtest (higher = the tokenizer knows longer pieces of the language).", "",
-          table(["Model", "English", "Persian", "Arabic", "Turkish", "Kurmanji", "Sorani", "Sorani, Arabic keyboard"],
+          table(["Model", "English", "Persian", "Arabic", "Turkish", "Kurmanji", "Sorani", "Sorani, all three spelling variants"],
                 [[name(s)] + [tok(s, k) for k in ("eng", "pes", "arb", "tur", "kmr", "ckb", "ckb.legacy")] for s in S]), ""]
     if V:
         base = {s["name"]: s for s in S}

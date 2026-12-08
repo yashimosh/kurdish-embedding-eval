@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these results or this code, please cite it as below, and also cite FLORES-200 and, if you use the news rows, the Kurdish news parallel corpus (see README)."
+message: "If you use these results or this code, please cite it as below, and also cite FLORES-200 (NLLB Team et al., 2022, arXiv 2207.04672)."
 title: "Kurdish embedding eval: how multilingual embedding models handle Sorani and Kurmanji"
 type: software
 version: 2.0.0
+date-released: 2026-12-08
 authors:
   - family-names: Mahmoudi
     given-names: Yashar

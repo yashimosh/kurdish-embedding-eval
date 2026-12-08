@@ -87,6 +87,8 @@ def score_model(out_dir, B=1000, seed=0):
                                           and (r["a"], r["b"]) in gp]))
             entry["auroc"] = float(np.mean([r["auroc"] for r in rows if r["scoring"] == scoring
                                             and (r["a"], r["b"]) in gp]))
+            for k in ("true_median", "best_wrong_median"):
+                entry[k] = float(np.mean([r[k] for r in rows if r["scoring"] == scoring and (r["a"], r["b"]) in gp]))
             summary["groups"][scoring][g] = entry
 
     summary["spelling"] = spelling(out_dir, idx)

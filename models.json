@@ -1,27 +1,27 @@
 {
- "note": "One entry per model. 'prefix' is put in front of every sentence on both sides (the task is symmetric: a sentence looks for its translation). Add a model by adding an entry and running: kemb run --model <key> revision pins the exact Hugging Face commit that was run. An entry with variant_of is a second setting of a model already listed: it is shown in the settings table, not in the main tables.",
+ "note": "One entry per model. 'prefix' is put in front of every sentence on both sides (the task is symmetric: a sentence looks for its translation). Add a model by adding an entry and running: kemb run --model <key> revision pins the exact Hugging Face commit that was run. An entry with variant_of is a second setting of a model already listed: it is shown in the settings table, not in the main tables. 'license' is the licence tag on the model's Hugging Face page on 2026-12-08; check the page before you rely on it.",
  "models": [
-  {"name": "bge-m3", "id": "BAAI/bge-m3", "params_m": 568, "note": "dense vector only", "revision": "5617a9f61b028005a4858fdac845db406aefb181"},
-  {"name": "me5-small", "id": "intfloat/multilingual-e5-small", "params_m": 118, "prefix": "query: ", "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"},
-  {"name": "me5-base", "id": "intfloat/multilingual-e5-base", "params_m": 278, "prefix": "query: ", "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"},
-  {"name": "me5-large", "id": "intfloat/multilingual-e5-large", "params_m": 560, "prefix": "query: ", "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3"},
-  {"name": "me5-large-instruct", "id": "intfloat/multilingual-e5-large-instruct", "params_m": 560, "prefix": "Instruct: Retrieve parallel sentences.\nQuery: ", "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439"},
-  {"name": "labse", "id": "sentence-transformers/LaBSE", "params_m": 471, "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b"},
-  {"name": "mpnet-multilingual", "id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2", "params_m": 278, "revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5"},
-  {"name": "minilm-multilingual", "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "params_m": 118, "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"},
-  {"name": "arctic-embed-l-v2", "id": "Snowflake/snowflake-arctic-embed-l-v2.0", "params_m": 568, "revision": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a"},
-  {"name": "qwen3-0.6b", "id": "Qwen/Qwen3-Embedding-0.6B", "params_m": 596, "prefix": "Instruct: Retrieve parallel sentences.\nQuery:", "batch_size": 16, "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"},
-  {"name": "granite-278m", "id": "ibm-granite/granite-embedding-278m-multilingual", "params_m": 278, "revision": "a9cb5338491faf32b73dd17b714a31821c021bbf"},
-  {"name": "nomic-v2-moe", "id": "nomic-ai/nomic-embed-text-v2-moe", "params_m": 475, "trust_remote_code": true, "prefix": "search_document: ", "revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85"},
-  {"name": "sonar-200", "id": "cointegrated/SONAR_200_text_encoder", "params_m": 766, "backend": "sonar", "note": "community transformers port of the SONAR text encoder; mean pooling; language code passed to the tokenizer", "revision": "29f2eac73636d1548c2cb227dbfb2772b31ebc4f"},
-  {"name": "me5-small-noprefix", "id": "intfloat/multilingual-e5-small", "params_m": 118, "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3", "variant_of": "me5-small", "note": "same model without the query prefix; newer MTEB runs use this setting"},
-  {"name": "me5-base-noprefix", "id": "intfloat/multilingual-e5-base", "params_m": 278, "revision": "d128750597153bb5987e10b1c3493a34e5a4502a", "variant_of": "me5-base", "note": "same model without the query prefix; newer MTEB runs use this setting"},
-  {"name": "me5-large-noprefix", "id": "intfloat/multilingual-e5-large", "params_m": 560, "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3", "variant_of": "me5-large", "note": "same model without the query prefix; newer MTEB runs use this setting"}
+  {"name": "bge-m3", "id": "BAAI/bge-m3", "params_m": 568, "note": "dense vector only", "revision": "5617a9f61b028005a4858fdac845db406aefb181", "license": "MIT"},
+  {"name": "me5-small", "id": "intfloat/multilingual-e5-small", "params_m": 118, "prefix": "query: ", "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3", "license": "MIT"},
+  {"name": "me5-base", "id": "intfloat/multilingual-e5-base", "params_m": 278, "prefix": "query: ", "revision": "d128750597153bb5987e10b1c3493a34e5a4502a", "license": "MIT"},
+  {"name": "me5-large", "id": "intfloat/multilingual-e5-large", "params_m": 560, "prefix": "query: ", "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3", "license": "MIT"},
+  {"name": "me5-large-instruct", "id": "intfloat/multilingual-e5-large-instruct", "params_m": 560, "prefix": "Instruct: Retrieve parallel sentences.\nQuery: ", "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439", "license": "MIT"},
+  {"name": "labse", "id": "sentence-transformers/LaBSE", "params_m": 471, "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b", "license": "Apache-2.0"},
+  {"name": "mpnet-multilingual", "id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2", "params_m": 278, "revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5", "license": "Apache-2.0"},
+  {"name": "minilm-multilingual", "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "params_m": 118, "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42", "license": "Apache-2.0"},
+  {"name": "arctic-embed-l-v2", "id": "Snowflake/snowflake-arctic-embed-l-v2.0", "params_m": 568, "revision": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a", "license": "Apache-2.0"},
+  {"name": "qwen3-0.6b", "id": "Qwen/Qwen3-Embedding-0.6B", "params_m": 596, "prefix": "Instruct: Retrieve parallel sentences.\nQuery:", "batch_size": 16, "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", "license": "Apache-2.0"},
+  {"name": "granite-278m", "id": "ibm-granite/granite-embedding-278m-multilingual", "params_m": 278, "revision": "a9cb5338491faf32b73dd17b714a31821c021bbf", "license": "Apache-2.0"},
+  {"name": "nomic-v2-moe", "id": "nomic-ai/nomic-embed-text-v2-moe", "params_m": 475, "trust_remote_code": true, "prefix": "search_document: ", "revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85", "license": "Apache-2.0"},
+  {"name": "sonar-200", "id": "cointegrated/SONAR_200_text_encoder", "params_m": 766, "backend": "sonar", "note": "community transformers port of the SONAR text encoder; mean pooling; language code passed to the tokenizer", "revision": "29f2eac73636d1548c2cb227dbfb2772b31ebc4f", "license": "CC BY-NC 4.0"},
+  {"name": "me5-small-noprefix", "id": "intfloat/multilingual-e5-small", "params_m": 118, "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3", "variant_of": "me5-small", "note": "same model without the query prefix; newer MTEB runs use this setting", "license": "MIT"},
+  {"name": "me5-base-noprefix", "id": "intfloat/multilingual-e5-base", "params_m": 278, "revision": "d128750597153bb5987e10b1c3493a34e5a4502a", "variant_of": "me5-base", "note": "same model without the query prefix; newer MTEB runs use this setting", "license": "MIT"},
+  {"name": "me5-large-noprefix", "id": "intfloat/multilingual-e5-large", "params_m": 560, "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3", "variant_of": "me5-large", "note": "same model without the query prefix; newer MTEB runs use this setting", "license": "MIT"}
  ],
  "not_run": [
-  {"name": "gte-multilingual-base", "id": "Alibaba-NLP/gte-multilingual-base", "params_m": 305, "trust_remote_code": true, "reason": "custom model code did not load with transformers 5.16.1 (model type 'gte' not recognised)"},
-  {"name": "arctic-embed-m-v2", "id": "Snowflake/snowflake-arctic-embed-m-v2.0", "params_m": 305, "trust_remote_code": true, "reason": "custom model code asks for the xformers package"},
-  {"name": "jina-v3", "id": "jinaai/jina-embeddings-v3", "params_m": 572, "trust_remote_code": true, "encode_kwargs": {"task": "text-matching"}, "reason": "custom model code did not load with transformers 5.16.1 (XLMRobertaLoRA has no attribute all_tied_weights_keys)"},
-  {"name": "embeddinggemma-300m", "id": "google/embeddinggemma-300m", "params_m": 308, "note": "gated model: needs a Hugging Face login that accepted its licence", "reason": "gated model; licence not accepted on the machine that ran the benchmark"}
+  {"name": "gte-multilingual-base", "id": "Alibaba-NLP/gte-multilingual-base", "params_m": 305, "trust_remote_code": true, "reason": "custom model code did not load with transformers 5.16.1 (model type 'gte' not recognised)", "license": "Apache-2.0"},
+  {"name": "arctic-embed-m-v2", "id": "Snowflake/snowflake-arctic-embed-m-v2.0", "params_m": 305, "trust_remote_code": true, "reason": "custom model code asks for the xformers package", "license": "Apache-2.0"},
+  {"name": "jina-v3", "id": "jinaai/jina-embeddings-v3", "params_m": 572, "trust_remote_code": true, "encode_kwargs": {"task": "text-matching"}, "reason": "custom model code did not load with transformers 5.16.1 (XLMRobertaLoRA has no attribute all_tied_weights_keys)", "license": "CC BY-NC 4.0"},
+  {"name": "embeddinggemma-300m", "id": "google/embeddinggemma-300m", "params_m": 308, "note": "gated model: needs a Hugging Face login that accepted its licence", "reason": "gated model; licence not accepted on the machine that ran the benchmark", "license": "Gemma terms"}
  ]
 }

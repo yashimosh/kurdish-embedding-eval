@@ -69,6 +69,12 @@ FLORES takes about 3 minutes per run on one GPU with bge-m3; the news corpus abo
 
 This test came out of building a multilingual news product that groups stories across languages. A longer write-up, including what happened after switching models, is planned on yashimosh.com.
 
+## Cite
+
+Citation details are in `CITATION.cff` (GitHub shows a "Cite this repository" button). If you use the FLORES rows, also cite FLORES-200 (NLLB Team et al., 2022, arXiv 2207.04672). If you use the news rows, also cite Ahmadi, Hassani and Jaff (arXiv 2010.01554).
+
+Results for other models are welcome: open a pull request that adds `results/<model>/` from the same scripts.
+
 ## Licence
 
 Code: MIT. Result tables: see `results/README.md`.

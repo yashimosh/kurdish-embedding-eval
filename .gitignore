@@ -3,3 +3,4 @@ out/
 *.npz
 .venv/
 __pycache__/
+kemb.egg-info/

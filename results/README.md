@@ -1,13 +1,25 @@
 # Results
 
-`bge-m3/` holds the run of 2026-11-12 (bge-m3 through ollama, text cut at 300 characters, threshold 0.75).
+Run of 2026-12-08, FLORES-200, protocol in [`docs/METHOD.md`](../docs/METHOD.md).
 
-- `headline_all_pairs.csv`: every metric for the 15 FLORES pairs and the 3 news-corpus pairs, plus the equal-miss threshold for each.
-- `flores_trunc_pairs.csv`, `flores_full_pairs.csv`: raw FLORES metrics, with and without the 300-character cut.
-- `news_pairs.csv`: raw metrics for the Kurdish news corpus. Numbers only: no corpus text is included.
-- `sensitivity_full_vs_300chars.csv`: the cut changes nothing to the third decimal.
-- `summary_printout.txt`: console output of `summarise.py`.
+- `LEADERBOARD.md`, `leaderboard.csv`, `figures/`: built by `kemb report`. Do not edit by hand.
+- `<model>/pairs.csv`: one row per language pair and score type (cosine, margin). Columns ending in `_lo` and `_hi` are the 95% bootstrap interval.
+- `<model>/summary.json`: group means, the global line per score type, the spelling test, tokenizer statistics, the model's Hugging Face revision and the library versions used.
 
-Column names say `075` (for example `true_below_075`) because the run used 0.75. If you set `EVAL_THRESHOLD`, the values follow your threshold but the names do not change.
+Column guide for `pairs.csv`:
 
-Licence: these numbers are derived from FLORES-200 (CC BY-SA 4.0) and from the Kurdish news parallel corpus (CC BY-NC-SA 4.0). They are shared under CC BY-SA 4.0 for the FLORES rows and CC BY-NC-SA 4.0 for the news rows.
+| Column | Meaning |
+|---|---|
+| `acc1`, `acc5` | accuracy@1 and @5, both directions averaged |
+| `acc1_a_to_b`, `acc1_b_to_a` | accuracy@1 per direction |
+| `miss_global`, `false_global` | missed and false-link rate at the model's global line |
+| `miss_pair`, `false_pair` | the same at this pair's own line (set on dev) |
+| `true_p10`, `true_median`, `true_p90` | scores of real translation pairs |
+| `best_wrong_median`, `best_wrong_p90` | scores of each sentence's best wrong neighbour |
+| `eer`, `eer_threshold` | equal error rate on devtest and the line where it occurs |
+| `auroc` | separability of real pairs from best wrong neighbours |
+| `threshold_pair_dev`, `threshold_global_dev` | the lines set on dev |
+
+No sentence text is included: numbers only.
+
+Licence: these numbers are derived from FLORES-200 (CC BY-SA 4.0) and are shared under CC BY-SA 4.0. The v1 results in `archive/v1/results` have their own note.

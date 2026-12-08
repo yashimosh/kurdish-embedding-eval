@@ -2,13 +2,13 @@
 
 The same Sorani word is typed in more than one way on the web. Standard Unicode Kurdish uses its own
 letters (U+06D5 ae, U+06CC yeh, U+06A9 kaf). Text typed on an Arabic keyboard, or converted from old
-fonts, uses the Arabic letters instead, and writes the vowel "e" as Arabic heh plus a zero-width
-non-joiner. A reader sees the same word; a model sees different characters.
+fonts, uses Arabic letters instead. How common each variant is in real web text is measured by
+tools/spelling_in_corpus.py (numbers in results/spelling_in_corpus.json).
 
-  to_standard(text)  fold the common variants into standard Unicode Kurdish
-  to_legacy(text)    rewrite standard text the Arabic-keyboard way (to test how a model copes)
+  to_standard(text)   fold the variants that a table can fold into standard Unicode Kurdish
+  VARIANTS            rewrites of standard text, one per variant, to test how a model copes
 
-Both tables are short on purpose: every line is one well-known substitution. Edit them by hand.
+Every table line is one well-known substitution. Edit them by hand.
 """
 import re
 
@@ -24,11 +24,11 @@ STANDARD = [
     ("ـ", ""),                # tatweel (stretching line) removed
 ]
 
-LEGACY = [
-    ("ە", "ه" + ZWNJ),   # ae    -> heh + ZWNJ
-    ("ی", "ي"),          # yeh   -> Arabic yeh
-    ("ک", "ك"),          # keheh -> Arabic kaf
-]
+KAF = [("ک", "ك")]                 # keheh -> Arabic kaf
+YEH = [("ی", "ي")]                 # yeh   -> Arabic yeh
+HEH_ZWNJ = [("ە", "ه" + ZWNJ)]     # ae    -> heh + ZWNJ (can be folded back)
+HEH = [("ە", "ه")]                 # ae    -> bare heh   (cannot be folded back by a table:
+                                             #          the same letter also writes the consonant h)
 
 
 def _apply(text, table):
@@ -42,10 +42,23 @@ def to_standard(text):
     return re.sub(ZWNJ + r"(?=\s|$)", "", text)      # a non-joiner before a space does nothing
 
 
-def to_legacy(text):
-    # The non-joiner is kept at the end of a word, as converted old-font text has it. Text that drops
-    # it there cannot be folded back without a dictionary (final heh could be "h" or "e"); not tested here.
-    return _apply(to_standard(text), LEGACY)
+def _variant(*tables):
+    def fn(text):
+        text = to_standard(text)
+        for t in tables:
+            text = _apply(text, t)
+        return text
+    return fn
 
 
-VARIANTS = {"std": to_standard, "legacy": to_legacy}
+to_legacy = _variant(HEH_ZWNJ, YEH, KAF)
+
+# name -> function. "std" and "legacy" must stay first and second (the embed step relies on the order).
+VARIANTS = {
+    "std": to_standard,
+    "legacy": to_legacy,              # all three letters, with the non-joiner kept
+    "kaf": _variant(KAF),
+    "yeh": _variant(YEH),
+    "heh_zwnj": _variant(HEH_ZWNJ),
+    "heh": _variant(HEH),
+}

@@ -5,6 +5,7 @@
   "params_m": 766,
   "backend": "sonar",
   "note": "community transformers port of the SONAR text encoder; mean pooling; language code passed to the tokenizer",
+  "revision": "29f2eac73636d1548c2cb227dbfb2772b31ebc4f",
   "token_stats": {
    "ckb": {
     "tokens_per_sentence": 39.50494071146245,
@@ -86,9 +87,8 @@
    "transformers": "5.16.1",
    "sentence_transformers": "6.0.1"
   },
-  "revision": "29f2eac73636d1548c2cb227dbfb2772b31ebc4f",
   "dim": 1024,
-  "embed_seconds": 202.4
+  "embed_seconds": 64.4
  },
  "groups": {
   "cosine": {
@@ -618,12 +618,54 @@
     "acc1": 0.9938735177865612,
     "acc1_lo": 0.991106719367589,
     "acc1_hi": 0.9959510869565218
+   },
+   "kaf": {
+    "acc1": 0.9980237154150198,
+    "acc1_lo": 0.9962450592885376,
+    "acc1_hi": 0.9993107707509882
+   },
+   "yeh": {
+    "acc1": 0.9962450592885376,
+    "acc1_lo": 0.9938735177865613,
+    "acc1_hi": 0.9980237154150198
+   },
+   "heh_zwnj": {
+    "acc1": 0.9962450592885376,
+    "acc1_lo": 0.9940711462450593,
+    "acc1_hi": 0.9981225296442688
+   },
+   "heh": {
+    "acc1": 0.9940711462450593,
+    "acc1_lo": 0.991106719367589,
+    "acc1_hi": 0.9964426877470356
    }
   },
   "same_sentence": {
-   "cosine_median": 0.8298262357711792,
-   "cosine_p10": 0.6880019903182983,
-   "acc1": 0.9990118577075099
+   "legacy": {
+    "cosine_median": 0.8298262357711792,
+    "cosine_p10": 0.6880019903182983,
+    "acc1": 0.9990118577075099
+   },
+   "kaf": {
+    "cosine_median": 0.9872961044311523,
+    "cosine_p10": 0.9494569897651672,
+    "acc1": 1.0
+   },
+   "yeh": {
+    "cosine_median": 0.9320977330207825,
+    "cosine_p10": 0.8341656923294067,
+    "acc1": 1.0
+   },
+   "heh_zwnj": {
+    "cosine_median": 0.9069478511810303,
+    "cosine_p10": 0.7919756770133972,
+    "acc1": 1.0
+   },
+   "heh": {
+    "cosine_median": 0.8623426556587219,
+    "cosine_p10": 0.7372307777404785,
+    "acc1": 0.9995059288537549
+   }
   }
  }
 }

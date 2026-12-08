@@ -4,6 +4,7 @@
   "id": "intfloat/multilingual-e5-large-instruct",
   "params_m": 560,
   "prefix": "Instruct: Retrieve parallel sentences.\nQuery: ",
+  "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
   "token_stats": {
    "ckb": {
     "tokens_per_sentence": 69.4802371541502,
@@ -85,9 +86,8 @@
    "transformers": "5.16.1",
    "sentence_transformers": "6.0.1"
   },
-  "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
   "dim": 1024,
-  "embed_seconds": 65.9
+  "embed_seconds": 33.6
  },
  "groups": {
   "cosine": {
@@ -617,12 +617,54 @@
     "acc1": 0.9813241106719368,
     "acc1_lo": 0.9756892292490119,
     "acc1_hi": 0.9865637351778657
+   },
+   "kaf": {
+    "acc1": 0.9956521739130435,
+    "acc1_lo": 0.9929792490118576,
+    "acc1_hi": 0.9979249011857708
+   },
+   "yeh": {
+    "acc1": 0.9941699604743084,
+    "acc1_lo": 0.991403162055336,
+    "acc1_hi": 0.9965415019762845
+   },
+   "heh_zwnj": {
+    "acc1": 0.9879446640316206,
+    "acc1_lo": 0.983498023715415,
+    "acc1_hi": 0.9919960474308301
+   },
+   "heh": {
+    "acc1": 0.9895256916996047,
+    "acc1_lo": 0.9852717391304348,
+    "acc1_hi": 0.993181818181818
    }
   },
   "same_sentence": {
-   "cosine_median": 0.9742586612701416,
-   "cosine_p10": 0.9533830881118774,
-   "acc1": 1.0
+   "legacy": {
+    "cosine_median": 0.9742586612701416,
+    "cosine_p10": 0.9533830881118774,
+    "acc1": 1.0
+   },
+   "kaf": {
+    "cosine_median": 0.9976067543029785,
+    "cosine_p10": 0.9920334815979004,
+    "acc1": 1.0
+   },
+   "yeh": {
+    "cosine_median": 0.9936394691467285,
+    "cosine_p10": 0.9839699864387512,
+    "acc1": 1.0
+   },
+   "heh_zwnj": {
+    "cosine_median": 0.9818145036697388,
+    "cosine_p10": 0.9642300009727478,
+    "acc1": 1.0
+   },
+   "heh": {
+    "cosine_median": 0.9817468523979187,
+    "cosine_p10": 0.9653756618499756,
+    "acc1": 1.0
+   }
   }
  }
 }

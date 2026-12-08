@@ -1,0 +1,35 @@
+{
+ "corpus": "FineWeb-2 ckb_Arab (train)",
+ "pages": 554993,
+ "zero_width_non_joiners_total": 167,
+ "letters": {
+  "yeh": {
+   "variant_count": 1260772,
+   "standard_count": 113151257,
+   "variant_share_of_letters": 0.011019575572774783,
+   "pages_with_any": 0.081750580637954,
+   "pages_where_variant_is_the_majority": 0.009610932029773348
+  },
+  "kaf": {
+   "variant_count": 16312209,
+   "standard_count": 40031952,
+   "variant_share_of_letters": 0.2895101943216441,
+   "pages_with_any": 0.47982046620407826,
+   "pages_where_variant_is_the_majority": 0.25450771451171456
+  },
+  "heh_zwnj": {
+   "variant_count": 163,
+   "standard_count": 115050569,
+   "variant_share_of_letters": 1.416766300974078e-06,
+   "pages_with_any": 4.684743771543065e-05,
+   "pages_where_variant_is_the_majority": 0.0
+  },
+  "heh": {
+   "variant_count": 75863806,
+   "standard_count": 115050569,
+   "variant_share_of_letters": 0.39737084229513886,
+   "pages_with_any": 0.9527831882564285,
+   "pages_where_variant_is_the_majority": 0.3279194512363219
+  }
+ }
+}

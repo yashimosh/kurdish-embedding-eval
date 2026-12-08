@@ -42,8 +42,8 @@ class SonarBackend:
         from transformers.models.m2m_100.modeling_m2m_100 import M2M100Encoder
         self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.tok = AutoTokenizer.from_pretrained(spec["id"])
-        self.enc = M2M100Encoder.from_pretrained(spec["id"]).to(self.device).eval()
+        self.tok = AutoTokenizer.from_pretrained(spec["id"], revision=spec.get("revision"))
+        self.enc = M2M100Encoder.from_pretrained(spec["id"], revision=spec.get("revision")).to(self.device).eval()
         self.batch_size = spec.get("batch_size", batch_size)
         self.max_len = spec.get("max_seq_length", 512)
 

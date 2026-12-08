@@ -3,6 +3,8 @@
 Run of 2026-12-08, FLORES-200, protocol in [`docs/METHOD.md`](../docs/METHOD.md).
 
 - `LEADERBOARD.md`, `leaderboard.csv`, `figures/`: built by `kemb report`. Do not edit by hand.
+- `validation_mteb.csv`: our accuracy@1 next to the score MTEB publishes, per model, pair and direction (`tools/compare_mteb.py`).
+- `spelling_in_corpus.json`: letter counts in FineWeb-2 Sorani (`tools/spelling_in_corpus.py`). FineWeb-2 is ODC-By.
 - `<model>/pairs.csv`: one row per language pair and score type (cosine, margin). Columns ending in `_lo` and `_hi` are the 95% bootstrap interval.
 - `<model>/summary.json`: group means, the global line per score type, the spelling test, tokenizer statistics, the model's Hugging Face revision and the library versions used.
 

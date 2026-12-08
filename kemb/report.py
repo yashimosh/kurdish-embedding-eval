@@ -41,9 +41,11 @@ def name(s):
 
 
 def build(results="results"):
-    S = load(results)
-    if not S:
+    ALL = load(results)
+    if not ALL:
         raise SystemExit(f"no results in {results}/")
+    S = [s for s in ALL if not s["model"].get("variant_of")]
+    V = [s for s in ALL if s["model"].get("variant_of")]
     cos = lambda s: s["groups"]["cosine"]
     mar = lambda s: s["groups"]["margin"]
     md = ["# Leaderboard", "",
@@ -92,21 +94,34 @@ def build(results="results"):
                   two(cos(s)["kurmanji"], "miss_pair", "false_pair"),
                   two(mar(s)["kurmanji"], "miss_pair", "false_pair")] for s in S]), "",
           "## 5. Sorani spelling", "",
-          "The same Sorani sentences typed three ways: as in FLORES, folded to standard Unicode Kurdish, and "
-          "Arabic-keyboard style (Arabic yeh and kaf, heh + non-joiner for the vowel e). Accuracy@1 in %, cosine, "
-          "Sorani against English, Persian, Arabic, Turkish and Kurmanji. Last column: median cosine between the "
-          "standard and the Arabic-keyboard spelling of one and the same sentence (1.0 = the model sees no difference).", "",
-          table(["Model", "As in FLORES", "Standard", "Arabic keyboard", "Drop (points)", "Same sentence, cosine"],
-                [[name(s), pct(s["spelling"]["accuracy"]["raw"], "acc1"),
-                  f"{100 * s['spelling']['accuracy']['std']['acc1']:.1f}",
-                  pct(s["spelling"]["accuracy"]["legacy"], "acc1"),
-                  f"{100 * (s['spelling']['accuracy']['std']['acc1'] - s['spelling']['accuracy']['legacy']['acc1']):.1f}",
-                  f"{s['spelling']['same_sentence']['cosine_median']:.3f}"] for s in S]), "",
+          "The same Sorani sentences with one letter typed the non-standard way. Accuracy@1 in %, cosine, Sorani "
+          "against English, Persian, Arabic, Turkish and Kurmanji. \"All three\" = Arabic kaf, Arabic yeh and "
+          "heh + non-joiner together.", "",
+          corpus_note(results), "",
+          table(["Model", "Standard"] + [lab for _, lab in SPELL],
+                [[name(s), pct(s["spelling"]["accuracy"]["std"], "acc1")]
+                 + [f"{100 * s['spelling']['accuracy'][v]['acc1']:.1f}" for v, _ in SPELL] for s in S]), "",
+          "Points lost against the standard spelling:", "",
+          table(["Model"] + [lab for _, lab in SPELL],
+                [[name(s)] + [f"{100 * (s['spelling']['accuracy']['std']['acc1'] - s['spelling']['accuracy'][v]['acc1']):.1f}"
+                              for v, _ in SPELL] for s in S]), "",
           "![Spelling](figures/spelling.svg)", "",
           "## 6. How the tokenizer cuts each language", "",
           "Characters per token on devtest (higher = the tokenizer knows longer pieces of the language).", "",
           table(["Model", "English", "Persian", "Arabic", "Turkish", "Kurmanji", "Sorani", "Sorani, Arabic keyboard"],
                 [[name(s)] + [tok(s, k) for k in ("eng", "pes", "arb", "tur", "kmr", "ckb", "ckb.legacy")] for s in S]), ""]
+    if V:
+        base = {s["name"]: s for s in S}
+        rows = []
+        for v in V:
+            for x in (base[v["model"]["variant_of"]], v):
+                rows.append([name(x), repr(x["model"].get("prefix", "")), pct(cos(x)["reference"], "acc1"),
+                             pct(cos(x)["sorani"], "acc1"), pct(cos(x)["kurmanji"], "acc1")])
+        md += ["## 7. Same model, another setting", "",
+               "The main tables use the setting the model card recommends for symmetric tasks. Some models score "
+               "differently with another prefix. Accuracy@1 in %, cosine. Checked against MTEB's published "
+               "numbers in [`docs/VALIDATION.md`](../docs/VALIDATION.md).", "",
+               table(["Model", "Prefix", "Reference", "Sorani", "Kurmanji"], rows), ""]
     with open(os.path.join(results, "LEADERBOARD.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md))
 
@@ -114,7 +129,7 @@ def build(results="results"):
         w = csv.writer(f)
         w.writerow(["model", "hf_id", "params_m", "scoring", "group", "acc1", "acc1_lo", "acc1_hi", "acc5",
                     "miss_global", "false_global", "miss_pair", "false_pair", "eer", "auroc", "global_threshold"])
-        for s in S:
+        for s in ALL:
             for sc in ("cosine", "margin"):
                 for g, e in s["groups"][sc].items():
                     w.writerow([s["name"], s["model"]["id"], s["model"].get("params_m", ""), sc, g]
@@ -123,6 +138,27 @@ def build(results="results"):
                                + [round(s["global_threshold"][sc], 6)])
     figures(S, os.path.join(results, "figures"))
     print(f"{len(S)} models -> {results}/LEADERBOARD.md")
+
+
+SPELL = [("kaf", "Arabic kaf"), ("yeh", "Arabic yeh"), ("heh", "Heh for e"),
+         ("heh_zwnj", "Heh + non-joiner for e"), ("legacy", "All three")]
+
+
+def corpus_note(results):
+    path = os.path.join(results, "spelling_in_corpus.json")
+    if not os.path.exists(path):
+        return ""
+    with open(path) as f:
+        c = json.load(f)
+    L = c["letters"]
+    return (f"How common each variant is in real web text ({c['corpus']}, {c['pages']:,} pages): "
+            f"Arabic kaf is {100 * L['kaf']['variant_share_of_letters']:.0f}% of all kaf letters and the majority "
+            f"form on {100 * L['kaf']['pages_where_variant_is_the_majority']:.0f}% of pages. "
+            f"Arabic yeh is {100 * L['yeh']['variant_share_of_letters']:.1f}% of yeh letters. "
+            f"Heh is {100 * L['heh']['variant_share_of_letters']:.0f}% of heh + ae letters (8% in FLORES, where heh "
+            f"only writes the consonant h) and outnumbers ae on {100 * L['heh']['pages_where_variant_is_the_majority']:.0f}% "
+            f"of pages. The corpus holds almost no non-joiners ({c['zero_width_non_joiners_total']} in total), so it "
+            f"cannot show whether those pages were typed with heh + non-joiner or with bare heh.")
 
 
 def tok(s, k):
@@ -171,6 +207,7 @@ def figures(S, out):
               ("Kurmanji", C_KMR, g("kurmanji"))],
              "Does the right translation rank first?", "Accuracy@1, % (FLORES-200 devtest, cosine)", "accuracy.svg")
     sp = lambda v: [100 * s["spelling"]["accuracy"][v]["acc1"] for s in S][::-1]
-    dumbbell([("Standard spelling", C_REF, sp("std")), ("Arabic-keyboard spelling", C_CKB, sp("legacy"))],
-             "Sorani: same sentences, two spellings", "Accuracy@1, % (Sorani against five languages, cosine)",
-             "spelling.svg")
+    dumbbell([("Standard spelling", C_REF, sp("std")), ("Arabic kaf", C_CKB, sp("kaf")),
+              ("Heh for the vowel e", C_KMR, sp("heh"))],
+             "Sorani: same sentences, one letter typed differently",
+             "Accuracy@1, % (Sorani against five languages, cosine)", "spelling.svg")

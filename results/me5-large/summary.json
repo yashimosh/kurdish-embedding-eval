@@ -4,6 +4,7 @@
   "id": "intfloat/multilingual-e5-large",
   "params_m": 560,
   "prefix": "query: ",
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
   "token_stats": {
    "ckb": {
     "tokens_per_sentence": 69.4802371541502,
@@ -85,9 +86,8 @@
    "transformers": "5.16.1",
    "sentence_transformers": "6.0.1"
   },
-  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
   "dim": 1024,
-  "embed_seconds": 158.8
+  "embed_seconds": 87.6
  },
  "groups": {
   "cosine": {
@@ -617,12 +617,54 @@
     "acc1": 0.8783596837944665,
     "acc1_lo": 0.8671912055335969,
     "acc1_hi": 0.8901185770750989
+   },
+   "kaf": {
+    "acc1": 0.9436758893280632,
+    "acc1_lo": 0.9365612648221344,
+    "acc1_hi": 0.9506916996047431
+   },
+   "yeh": {
+    "acc1": 0.9351778656126483,
+    "acc1_lo": 0.9272727272727274,
+    "acc1_hi": 0.9426877470355731
+   },
+   "heh_zwnj": {
+    "acc1": 0.8988142292490119,
+    "acc1_lo": 0.8890316205533597,
+    "acc1_hi": 0.908695652173913
+   },
+   "heh": {
+    "acc1": 0.9062252964426878,
+    "acc1_lo": 0.8969367588932807,
+    "acc1_hi": 0.9155163043478262
    }
   },
   "same_sentence": {
-   "cosine_median": 0.9777344465255737,
-   "cosine_p10": 0.9573423266410828,
-   "acc1": 1.0
+   "legacy": {
+    "cosine_median": 0.9777344465255737,
+    "cosine_p10": 0.9573423266410828,
+    "acc1": 1.0
+   },
+   "kaf": {
+    "cosine_median": 0.9981802701950073,
+    "cosine_p10": 0.9931468963623047,
+    "acc1": 1.0
+   },
+   "yeh": {
+    "cosine_median": 0.9950163960456848,
+    "cosine_p10": 0.9869266748428345,
+    "acc1": 1.0
+   },
+   "heh_zwnj": {
+    "cosine_median": 0.9828258752822876,
+    "cosine_p10": 0.964225172996521,
+    "acc1": 1.0
+   },
+   "heh": {
+    "cosine_median": 0.9847425818443298,
+    "cosine_p10": 0.9705061316490173,
+    "acc1": 1.0
+   }
   }
  }
 }

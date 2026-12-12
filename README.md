@@ -1,6 +1,6 @@
 # Kurdish embedding eval
 
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 How well do multilingual embedding models handle **Sorani** (Central Kurdish, Arabic script) and **Kurmanji** (Northern Kurdish, Latin script)?
 
@@ -208,7 +208,7 @@ Citation details are in `CITATION.cff` (GitHub shows a "Cite this repository" bu
 
 | What | Licence |
 |---|---|
-| Code in this repo | MIT |
+| Code in this repo | Apache-2.0 (see `LICENSE`, `NOTICE`) |
 | Result tables (derived from FLORES-200) | CC BY-SA 4.0 |
 | FLORES-200 (not included; downloaded by you) | CC BY-SA 4.0 |
 | FineWeb-2 Sorani (not included; only letter counts are published here) | ODC-By |

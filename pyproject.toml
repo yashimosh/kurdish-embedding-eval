@@ -7,7 +7,7 @@ name = "kemb"
 version = "2.0.0"
 description = "Kurdish embedding eval: how multilingual embedding models handle Sorani and Kurmanji"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "Apache-2.0"}
 authors = [{name = "Yashar Mahmoudi"}]
 keywords = ["Kurdish", "Sorani", "Kurmanji", "embeddings", "benchmark", "multilingual", "FLORES-200", "bitext mining"]
 classifiers = [

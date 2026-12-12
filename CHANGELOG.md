@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Licence of the code changed from MIT to Apache-2.0 (adds `NOTICE`). Release 2.0.0 was published under MIT and stays so.
+
 ## 2.0.0 (2026-12-08)
 
 - Rebuilt as a benchmark: `kemb` package and command, model registry, auto-built leaderboard and figures.

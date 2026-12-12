@@ -1,0 +1,6 @@
+kurdish-embedding-eval
+Copyright 2026 Yashar Mahmoudi
+
+This repository builds on:
+- FLORES-200 (NLLB Team et al., 2022, arXiv 2207.04672), CC BY-SA 4.0. Not included; the result tables derived from it are CC BY-SA 4.0.
+- FineWeb-2 (HuggingFaceFW/fineweb-2), ODC-By. Not included; only letter counts are published.

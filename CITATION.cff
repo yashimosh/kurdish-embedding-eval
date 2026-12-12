@@ -8,7 +8,7 @@ authors:
   - family-names: Mahmoudi
     given-names: Yashar
 repository-code: "https://github.com/yashimosh/kurdish-embedding-eval"
-license: MIT
+license: Apache-2.0
 keywords:
   - Kurdish
   - Sorani

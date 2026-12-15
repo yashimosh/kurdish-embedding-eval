@@ -1,0 +1,11 @@
+{
+  "title": "Kurdish embedding eval: how multilingual embedding models handle Sorani and Kurmanji",
+  "description": "A reproducible benchmark of 13 open multilingual sentence-embedding models on Sorani (Central Kurdish) and Kurmanji (Northern Kurdish), using FLORES-200. It reports ranking accuracy with 95% bootstrap intervals, the effect of one shared similarity threshold, margin scoring and per-pair thresholds as remedies, five control languages, and a Sorani spelling test. Ranking scores are checked against the results MTEB publishes for the same models.",
+  "upload_type": "software",
+  "creators": [{"name": "Mahmoudi, Yashar"}],
+  "license": "Apache-2.0",
+  "keywords": ["Kurdish", "Sorani", "Kurmanji", "sentence embeddings", "multilingual", "benchmark", "FLORES-200", "bitext mining", "low-resource languages"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2207.04672", "relation": "references", "scheme": "arxiv"}
+  ]
+}

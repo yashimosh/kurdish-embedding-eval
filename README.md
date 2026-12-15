@@ -1,5 +1,6 @@
 # Kurdish embedding eval
 
+[![test](https://github.com/yashimosh/kurdish-embedding-eval/actions/workflows/test.yml/badge.svg)](https://github.com/yashimosh/kurdish-embedding-eval/actions/workflows/test.yml)
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 How well do multilingual embedding models handle **Sorani** (Central Kurdish, Arabic script) and **Kurmanji** (Northern Kurdish, Latin script)?
